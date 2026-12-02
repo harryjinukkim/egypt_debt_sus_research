@@ -192,3 +192,68 @@ def test_scenario_order_and_one_year_fiscal_impulse(scenario):
     assert fiscal.loc[2027, "gfn_gdp"] - expected.loc[2027, "gfn_gdp"] == pytest.approx(1)
     with pytest.raises(ValueError):
         run_scenario(baseline.drop(index = 2028))
+
+
+# Phase 1 checks use only model preparation/function cells, not full notebook runs.
+def test_phase1_all_scenarios_unchanged(scenario):
+    run_scenario, baseline = scenario
+    shocks = {
+        "Baseline": {}, "Growth": {"growth": {2027: 0.02, 2028: 0.02}},
+        "FX": {"fx": {2027: 0.15}}, "Fiscal": {"fiscal": {2027: 1.0, 2028: 1.0}},
+        "Rollover": {"rollover": {2027: 0.03, 2028: 0.03}},
+        "Combined": {"growth": {2027: 0.02, 2028: 0.02}, "fx": {2027: 0.15}, "fiscal": {2027: 1.0, 2028: 1.0}, "rollover": {2027: 0.03, 2028: 0.03}},
+        "custom_scenario_df": {"growth": {2027: 0.03}, "fx": {2027: 0.20}, "fiscal": {2027: 1.5}, "rollover": {2027: 0.04}}
+    }
+    for name, values in shocks.items():
+        result = run_scenario(baseline, **values)
+        key = name if name == "custom_scenario_df" else "scenario_" + name
+        for column, expected in REFERENCE["stress_testing"][key].items():
+            np.testing.assert_allclose(result[column], np.array(expected, dtype = float), rtol = 0, atol = 1e-9, equal_nan = True)
+    zero = run_scenario(baseline)
+    np.testing.assert_allclose(zero[["debt_gdp", "gfn_gdp"]], baseline[["debt_gdp", "gfn_gdp"]], rtol = 0, atol = 1e-9)
+
+
+def test_phase1_persistent_fx_without_reapplying_level(scenario):
+    run_scenario, baseline = scenario
+    zero = run_scenario(baseline)
+    result = run_scenario(baseline, fx = {2027: 0.15})
+    np.testing.assert_allclose(result.loc[2027:, "fx_level_vs_baseline"], 1.15)
+    for year in range(2027, 2032):
+        principal_extra = baseline.loc[year, "principal_gdp"]*baseline.loc[year, "fx_service_share"]*0.15
+        assert result.loc[year, "principal_gdp"] - zero.loc[year, "principal_gdp"] == pytest.approx(principal_extra)
+    for year in range(2028, 2032):
+        inherited_interest = baseline.loc[year, "effective_interest_rate"]*(result.loc[year - 1, "debt_gdp"] - zero.loc[year - 1, "debt_gdp"])/(1 + baseline.loc[year, "nominal_gdp_growth"])
+        assert inherited_interest > 0
+        assert result.loc[year, "interest_gdp"] - zero.loc[year, "interest_gdp"] == pytest.approx(inherited_interest)
+    current_interest = baseline.loc[2027, "interest_gdp"]*baseline.loc[2027, "fx_service_share"]*0.15
+    valuation = baseline.loc[2027, "fx_debt_share_prev"]*(1 + baseline.loc[2027, "change_exchange_rate"])*0.15*baseline.loc[2026, "debt_gdp"]/(1 + baseline.loc[2027, "nominal_gdp_growth"])
+    assert result.loc[2027, "debt_gdp"] - zero.loc[2027, "debt_gdp"] == pytest.approx(valuation + current_interest)
+
+
+def test_phase1_rollover_interest_and_carry(scenario):
+    run_scenario, baseline = scenario
+    zero = run_scenario(baseline)
+    result = run_scenario(baseline, rollover = {2027: 0.03})
+    first = 0.5*baseline.loc[2027, "principal_gdp"]*(1 - baseline.loc[2027, "fx_service_share"])*0.03
+    assert result.loc[2027, "extra_rollover_interest_gdp"] == pytest.approx(first)
+    for column in ["debt_gdp", "gfn_gdp", "interest_gdp"]:
+        assert result.loc[2027, column] - zero.loc[2027, column] == pytest.approx(first)
+    assert result.loc[2028, "extra_rollover_interest_gdp"] == pytest.approx(first*baseline.loc[2027, "gdp_index"]/baseline.loc[2028, "gdp_index"])
+    assert result.loc[2029:, "extra_rollover_interest_gdp"].eq(0).all()
+    assert (result.loc[2029:, "interest_gdp"] > zero.loc[2029:, "interest_gdp"]).all()
+
+
+def test_phase1_recursive_gdp_and_fiscal_transmission(scenario):
+    run_scenario, baseline = scenario
+    zero = run_scenario(baseline)
+    result = run_scenario(baseline, growth = {2027: 0.02, 2028: 0.02})
+    gdp = baseline.loc[2026, "gdp_index"]
+    for year in range(2027, 2032):
+        growth = baseline.loc[year, "nominal_gdp_growth"] - (0.02 if year <= 2028 else 0)
+        gdp = gdp*(1 + growth)
+        expected = baseline.loc[year, "principal_gdp"]*baseline.loc[year, "gdp_index"]/gdp
+        assert result.loc[year, "principal_gdp"] == pytest.approx(expected)
+        assert result.loc[year, "interest_gdp"] == pytest.approx(baseline.loc[year, "effective_interest_rate"]*result.loc[year - 1, "debt_gdp"]/(1 + growth))
+    fiscal = run_scenario(baseline, fiscal = {2027: 1.0})
+    for column in ["debt_gdp", "gfn_gdp"]:
+        assert fiscal.loc[2027, column] - zero.loc[2027, column] == pytest.approx(1.0)
