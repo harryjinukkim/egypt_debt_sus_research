@@ -50,3 +50,9 @@ python -m pytest -q
 ```
 
 The tests run all four notebooks in fresh kernels from both supported working directories, reconcile all 73 master-data columns to the included sources, and check numerical regression and malformed inputs. Tests use temporary copies of the input data. `modelB_master.csv` is a supplied research snapshot; the notebooks do not rebuild it from all supporting files.
+
+## Phase 1 research completion
+
+The solvency equations and stress transmission were reviewed against the existing simplified assumptions and retained. The baseline notebook now summarises MoF maturity concentration separately from IMF coverage and explains the FY2028 GFN increase. The stress notebook documents persistent FX effects, refinancing-cost transmission and historical scale comparisons for the unchanged shocks. Baseline FY2031 debt/GFN remain 71.6%/27.2%; Combined remains 83.0851%/29.5413%.
+
+Run only the Phase 1 targeted checks with `python -m pytest tests/test_notebooks.py -k phase1 -q`. The full audit suite is separate and was not repeated for Phase 1.
