@@ -37,3 +37,16 @@ The final two notebooks can be run independently using the included master datas
 Debt, financing needs, and primary balances are generally expressed as percentages of GDP. The DSA notebooks convert growth, interest, and exchange-rate percentage inputs to fractions for calculation. Some debt-service and foreign-currency quantities are proxies or chart approximations; consult the dataset fields and data dictionary when interpreting them.
 
 Saved notebook outputs are included. The stress notebook checks that its baseline reproduces the calibrated debt and GFN series.
+
+## Source definitions and audit
+
+Year labels denote fiscal years ending in June. The WEO analysis uses the October 2026 export; the DSA analysis uses the August 2026 country report and includes official creditor deposits at the central bank. The DSA notebooks retain a mixed-source FX calibration, documented in each notebook. WEO primary-minus-overall balance measures **net** interest; DSA interest and principal are proxies. These series should not be treated as interchangeable gross cash-interest measures.
+
+See [the full notebook audit](AUDIT_REPORT.md) for fixes, preserved assumptions, data-coverage limits and numerical validation. After installing the optional validation dependencies, run:
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+```
+
+The tests run all four notebooks in fresh kernels from both supported working directories, reconcile all 73 master-data columns to the included sources, and check numerical regression and malformed inputs. Tests use temporary copies of the input data. `modelB_master.csv` is a supplied research snapshot; the notebooks do not rebuild it from all supporting files.
