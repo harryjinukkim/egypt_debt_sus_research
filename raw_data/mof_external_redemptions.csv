@@ -1,0 +1,3 @@
+year,instrument,principal_redemption_usd_equiv_bn,data_status,debt_scope,source_url,note
+2027,concessional_loans,3.4,preliminary_plan,budget sector,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=20,USD equivalent; original currencies vary
+2027,eurobonds,2.9,indicative_plan,budget sector,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=20,pie chart; text says 2.8; overlaps international bonds file; do not add

@@ -1,0 +1,22 @@
+year,period_end,fx_debt_gdp_pct_approx,lc_debt_gdp_pct_approx,total_debt_gdp_pct_approx,fx_debt_share_approx,data_status,value_type,debt_scope,source_url
+2016,2016-06-30,19,78,97,0.196,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2017,2017-06-30,36,70,106,0.34,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2018,2018-06-30,34,61,95,0.358,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2019,2019-06-30,28,57,85,0.329,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2020,2020-06-30,28,62,90,0.311,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2021,2021-06-30,27,66,93,0.29,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2022,2022-06-30,32,63,95,0.337,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2023,2023-06-30,42,63,105,0.4,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2024,2024-06-30,42,56,98,0.429,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2025,2025-06-30,33,59,92,0.359,historical_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2026,2026-06-30,31,60,91,0.341,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2027,2027-06-30,25,59,84,0.298,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2028,2028-06-30,23,59,82,0.28,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2029,2029-06-30,20,59,79,0.253,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2030,2030-06-30,19,56,75,0.253,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2031,2031-06-30,17,54,71,0.239,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2032,2032-06-30,16,52,68,0.235,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2033,2033-06-30,14,49,63,0.222,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2034,2034-06-30,13,47,60,0.217,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2035,2035-06-30,11,45,56,0.196,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68
+2036,2036-06-30,10,41,51,0.196,projection_chart,visual_approximation,General government (Figure 3 label),https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf#page=68

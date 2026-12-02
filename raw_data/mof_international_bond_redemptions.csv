@@ -1,0 +1,6 @@
+year,usd_conventional_bn,eur_conventional_usd_equiv_bn,panda_usd_equiv_bn,samurai_usd_equiv_bn,sukuk_usd_equiv_bn,tap_usd_equiv_bn,total_usd_equiv_bn_derived,stock_reference_date,debt_scope,source_url
+2027,2,0,0.52,0.37,0,0,2.89,2026-06-30,budget sector international government bonds; rounded chart labels; no loans,https://media.mof.gov.eg/mof-prd/Budget_Sector_Statistical_Debt_Bulletin_June_2026_bcbe8594d4.pdf#page=16
+2028,2.38,0,0,0,1,0,3.38,2026-06-30,budget sector international government bonds; rounded chart labels; no loans,https://media.mof.gov.eg/mof-prd/Budget_Sector_Statistical_Debt_Bulletin_June_2026_bcbe8594d4.pdf#page=16
+2029,1.75,0,0,0.46,0.7,0.25,3.16,2026-06-30,budget sector international government bonds; rounded chart labels; no loans,https://media.mof.gov.eg/mof-prd/Budget_Sector_Statistical_Debt_Bulletin_June_2026_bcbe8594d4.pdf#page=16
+2030,1.25,1.14,0,0,0,0.25,2.64,2026-06-30,budget sector international government bonds; rounded chart labels; no loans,https://media.mof.gov.eg/mof-prd/Budget_Sector_Statistical_Debt_Bulletin_June_2026_bcbe8594d4.pdf#page=16
+2031,1.5,1.43,0,0,0,0,2.93,2026-06-30,budget sector international government bonds; rounded chart labels; no loans,https://media.mof.gov.eg/mof-prd/Budget_Sector_Statistical_Debt_Bulletin_June_2026_bcbe8594d4.pdf#page=16

@@ -1,0 +1,14 @@
+year,metric,lower_pct,upper_pct,denominator,data_status,source_url
+2027,domestic_debt_payments,93.8,93.8,total financing needs,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=19
+2027,external_debt_payments,5.7,5.7,total financing needs,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=19
+2027,overall_deficit,9.3,9.3,total financing needs,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=19
+2027,other,1,1,total financing needs,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=19
+2027,gfn_reduction,-9.8,-9.8,total financing needs,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=19
+2027,tbill_share,72,75,domestic portfolio per source,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbond_share,15,20,domestic portfolio per source,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbill_3m,19,22,T-bill planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbill_6m,20,24,T-bill planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbill_9m,25,29,T-bill planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbill_12m,29,32,T-bill planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbond_under_3y,78,90,T-bond planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25
+2027,tbond_3y_or_longer,10,22,T-bond planned tenor mix,indicative_plan,https://media.mof.gov.eg/mof-prd/Annual_Borrowing_Plan_FY_2026_2027_c09b057d7a.pdf#page=25

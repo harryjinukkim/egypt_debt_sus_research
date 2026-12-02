@@ -1,0 +1,4 @@
+year,period_end,usd_egp_buy,usd_egp_sell,usd_egp_eop,eur_egp_eop,jpy_egp_eop,usd_egp_depreciation,source_type,source_url
+2024,2024-06-30,47.982,48.082,48.032,51.3942,0.2992555,,CBE report (mirror),https://ent.news/2025/12/254.pdf
+2025,2025-06-30,49.5476,49.6476,49.5976,58.15325,0.3436525,0.03259494,CBE report (mirror),https://ent.news/2025/12/254.pdf
+2026,2026-06-30,49.1763,49.2763,49.2263,,,-0.00748625,CBE market rate via Fexant,https://www.fexant.com/currency-pair/CBE/USD-EGP?end_date=2026-07-01&start_date=2026-05-25
