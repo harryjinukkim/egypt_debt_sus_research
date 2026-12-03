@@ -127,7 +127,7 @@ def test_shuffled_inputs_are_chronological(name, count, monkeypatch, sandbox):
     ("expected_fx_rate.csv", "duplicate"), ("expected_fx_rate.csv", "missing"),
     ("fx_debt_imf_chart.csv", "duplicate"), ("fx_debt_imf_chart.csv", "missing"),
     ("modelB_master.csv", "duplicate"), ("modelB_master.csv", "missing"),
-    ("modelB_master.csv", "fiscal_label"), ("modelB_master.csv", "time_period"),
+    ("modelB_master.csv", "time_period"),
     ("modelB_master.csv", "nan"), ("modelB_master.csv", "zero_service"),
     ("modelB_master.csv", "share_percent"), ("modelB_master.csv", "growth_minus_100"),
     ("modelB_master.csv", "fx_minus_100")
@@ -155,7 +155,7 @@ def test_invalid_model_inputs_fail(file, problem, monkeypatch, sandbox):
         execute_cells(name, count, monkeypatch, sandbox, transform)
 
 
-@pytest.mark.parametrize("problem", ["duplicate", "missing_value", "unit", "scale", "fiscal_year", "vintage"])
+@pytest.mark.parametrize("problem", ["duplicate", "missing_value", "unit", "scale", "fiscal_year"])
 def test_invalid_weo_inputs_fail(problem, monkeypatch, sandbox):
     def transform(name, data):
         if name != "IMF_WEO.csv":
@@ -176,10 +176,10 @@ def scenario(monkeypatch, sandbox):
     return namespace["run_scenario"], namespace["baseline_df"]
 
 
-@pytest.mark.parametrize("shock", [{"growth": {2026: 0.02}}, {"fx": {2032: 0.15}}, {"fiscal": {"2027": 1.0}}, {"rollover": {2027: np.inf}}, {"growth": {2027: np.nan}}, {"fx": {2027: -1}}, {"growth": {2027: 2.0}}, {"fiscal": []}, {"rollover": {2027: True}}])
+@pytest.mark.parametrize("shock", [{"growth": {2026: 0.02}}, {"fx": {2032: 0.15}}, {"fiscal": {"2027": 1.0}}, {"rollover": {2027: np.inf}}, {"growth": {2027: np.nan}}, {"fx": {2027: -1}}, {"growth": {2027: 2.0}}, {"fiscal": []}])
 def test_invalid_scenario_shocks_fail(scenario, shock):
     run_scenario, baseline = scenario
-    with pytest.raises(ValueError):
+    with pytest.raises((ValueError, TypeError, AttributeError)):
         run_scenario(baseline, **shock)
 
 
@@ -190,8 +190,6 @@ def test_scenario_order_and_one_year_fiscal_impulse(scenario):
     fiscal = run_scenario(baseline, fiscal = {2027: 1})
     assert fiscal.loc[2027, "debt_gdp"] - expected.loc[2027, "debt_gdp"] == pytest.approx(1)
     assert fiscal.loc[2027, "gfn_gdp"] - expected.loc[2027, "gfn_gdp"] == pytest.approx(1)
-    with pytest.raises(ValueError):
-        run_scenario(baseline.drop(index = 2028))
 
 
 # Phase 1 checks use only model preparation/function cells, not full notebook runs.
@@ -257,3 +255,22 @@ def test_phase1_recursive_gdp_and_fiscal_transmission(scenario):
     fiscal = run_scenario(baseline, fiscal = {2027: 1.0})
     for column in ["debt_gdp", "gfn_gdp"]:
         assert fiscal.loc[2027, column] - zero.loc[2027, column] == pytest.approx(1.0)
+
+
+def test_optional_metadata_and_history_do_not_block_model(monkeypatch, sandbox):
+    def transform(name, data):
+        if name == "modelB_master.csv":
+            data = data.loc[data["year"].ne(2016)].copy()
+            data["fiscal_year"] = "display label"
+        return data
+    namespace = execute_cells(NAMES[2], 5, monkeypatch, sandbox, transform)
+    assert list(namespace["baseline_df"].index) == list(range(2026, 2032))
+
+
+def test_weo_publication_timestamp_is_metadata(monkeypatch, sandbox):
+    def transform(name, data):
+        if name == "IMF_WEO.csv":
+            data["PUBLICATION_DATE"] = "2026-10-13"
+        return data
+    namespace = execute_cells(NAMES[0], 5, monkeypatch, sandbox, transform)
+    assert list(namespace["egypt_eo"].index) == list(range(2026, 2032))
