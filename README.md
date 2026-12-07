@@ -2,7 +2,11 @@
 
 Jupyter notebooks and datasets for examining Egypt's public debt dynamics, fiscal buffers, and gross financing needs (GFN). The DSA baseline and stress scenarios cover FY2026–2031.
 
+Research memo: [Egypt Debt Risk Research Memo (PDF)](report/Egypt_Debt_Risk_Reseach_Memo.pdf)
+
 ## Repository structure
+
+- `report/`: research memo PDF.
 
 - `jupyter/`: data preparation, debt sustainability analysis, baseline calibration, and stress testing.
 - `raw_data/`: IMF WEO data and supporting fiscal, debt, exchange-rate, and maturity datasets. Supporting CSV files include source and scope fields where available.
